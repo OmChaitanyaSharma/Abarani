@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Search, X, School as SchoolIcon, MessageSquare } from "lucide-react";
+import { Search, X, School as SchoolIcon, ShieldCheck, MessageSquare } from "lucide-react";
 import { searchSchools } from "@/config/schools";
 import { buildWhatsAppLink, inquiryMessages } from "@/config/seo";
 
@@ -31,7 +31,7 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
             maxLength={120}
             placeholder="Search by school name or initials (e.g. SSMS, KV, ADMS)..."
             className="w-full pl-12 pr-12 py-4 rounded-full bg-white border-[1.5px] border-navy/20 text-navy placeholder:text-navy/40 focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all shadow-[0_2px_8px_rgba(10,25,47,0.04)] font-sans text-base"
-            aria-label="Search schools or institutions by name"
+            aria-label="Search schools or institutions by name or initials"
           />
           {hasActiveSearch && (
             <button
@@ -52,13 +52,13 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
           {hasActiveSearch ? (
             <>
               Showing <span className="font-bold text-navy">{filteredSchools.length}</span>{" "}
-              {filteredSchools.length === 1 ? "match" : "matches"} for &ldquo;
+              {filteredSchools.length === 1 ? "institutional record" : "institutional records"} matching &ldquo;
               <strong className="text-navy">{searchQuery.trim()}</strong>&rdquo;
             </>
           ) : (
             <>
               Showing <span className="font-bold text-navy">{filteredSchools.length}</span>{" "}
-              featured institutions · Search above to find other schools in our record
+              featured institutions · Search above to look up more schools in our record
             </>
           )}
         </p>
@@ -69,14 +69,14 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
             onClick={() => setSearchQuery("")}
             className="touch-target px-3 py-1.5 text-xs font-poppins font-semibold text-gold-antique hover:underline"
           >
-            Clear Search
+            Reset Search
           </button>
         )}
       </div>
 
-      {/* Institutions Name Grid (Non-clickable cards — name display & direct enquiry only) */}
+      {/* Original Swatch Card Grid (Non-clickable for garment details; WhatsApp enquiry only) */}
       {filteredSchools.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSchools.map((school) => {
             const whatsappLink = buildWhatsAppLink(
               inquiryMessages.schoolUniform(school.name)
@@ -85,20 +85,55 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
             return (
               <div
                 key={school.id}
-                className="bg-white rounded-3xl border-[1.5px] border-navy/18 p-6 flex flex-col justify-between shadow-[0_2px_8px_rgba(10,25,47,0.04)]"
+                className="bg-white rounded-3xl border-[1.5px] border-navy/18 p-6 sm:p-7 flex flex-col justify-between shadow-[0_2px_8px_rgba(10,25,47,0.04)] hover:border-gold hover:shadow-[0_8px_24px_rgba(10,25,47,0.08)] hover:-translate-y-0.5 transition-all duration-300 group"
               >
                 <div>
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-navy leading-snug mb-4">
+                  {/* Top Badges */}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[11px] font-poppins font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#F2EEE7] text-navy border border-navy/12">
+                      {school.catchment}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-poppins font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded">
+                      <ShieldCheck className="w-3 h-3 text-emerald-700" />
+                      <span>Always In Stock</span>
+                    </span>
+                  </div>
+
+                  {/* Institution Name (Plain Heading — Non-Clickable) */}
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-navy leading-snug mb-2.5">
                     {school.name}
                   </h3>
+
+                  {/* Initials / Acronym Tags */}
+                  {school.aliases.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {school.aliases.slice(0, 3).map((alias) => (
+                        <span
+                          key={alias}
+                          className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-[#F2EEE7] text-navy border border-navy/10"
+                        >
+                          {alias}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <p className="text-xs text-charcoal font-sans leading-relaxed mb-5">
+                    Official institutional uniform supply and made-to-measure tailoring handled directly at our Marwari Patty store.
+                  </p>
                 </div>
 
-                <div className="pt-4 border-t border-navy/10 flex items-center justify-end mt-auto">
+                {/* Card Bottom Action Row */}
+                <div className="pt-4 border-t border-navy/10 flex items-center justify-between gap-2 mt-auto">
+                  <span className="text-xs font-poppins font-medium text-navy/70">
+                    Marwari Patty Store
+                  </span>
+
                   <a
                     href={whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="touch-target inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-navy text-white text-xs font-poppins font-semibold hover:bg-gold hover:text-navy transition-colors min-h-[44px]"
+                    className="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-navy text-white text-xs font-poppins font-semibold hover:bg-gold hover:text-navy transition-colors min-h-[44px]"
                     aria-label={`Enquire on WhatsApp about ${school.name}`}
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-gold" />
@@ -116,7 +151,7 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
             No institutions found
           </h3>
           <p className="text-sm text-charcoal mb-6 font-sans">
-            Try searching with a different spelling or keyword. If your institution is not listed, our bespoke tailoring workshop can craft your custom uniform pattern.
+            Try searching with different keywords or institution initials. If your school is not listed, our bespoke tailoring workshop can craft your exact institutional pattern.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
@@ -124,7 +159,7 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
               onClick={() => setSearchQuery("")}
               className="btn-pill btn-pill-outline text-xs"
             >
-              Show Featured List
+              Clear Search Filter
             </button>
             <a
               href={buildWhatsAppLink(inquiryMessages.bespokeTailoring())}
@@ -133,7 +168,7 @@ export default function SchoolSearch({ limit }: SchoolSearchProps) {
               className="btn-pill btn-pill-navy text-xs"
             >
               <MessageSquare className="w-3.5 h-3.5 text-gold" />
-              <span>Enquire on WhatsApp</span>
+              <span>Request Custom Tailoring</span>
             </a>
           </div>
         </div>
