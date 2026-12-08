@@ -121,22 +121,22 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
             <h2 className="font-serif text-2xl sm:text-4xl font-bold text-navy">
-              Find Your School Uniform
+              Find Your School or Institution Uniform
             </h2>
             <p className="text-sm sm:text-base text-charcoal font-sans">
-              Search by official institution name or common acronyms (e.g., <strong className="text-navy">KV</strong>, <strong className="text-navy">DPS</strong>, <strong className="text-navy">JNV</strong>, <strong className="text-navy">TIT</strong>, <strong className="text-navy">CSC</strong>).
+              Browse our featured partners below, or search our Alipurduar &amp; Dooars record by institution name.
             </p>
           </div>
 
-          {/* Quick Search Preview Widget */}
-          <SchoolSearch limit={6} showFilters={true} />
+          {/* Featured Institutions & Record Search */}
+          <SchoolSearch />
 
           <div className="text-center mt-10">
             <Link
               href="/schools"
               className="btn-pill btn-pill-outline text-xs"
             >
-              <span>View All 124+ Partner Schools</span>
+              <span>Open Directory Page</span>
               <ArrowRight className="w-4 h-4 text-gold" />
             </Link>
           </div>

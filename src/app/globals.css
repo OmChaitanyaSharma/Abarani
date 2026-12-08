@@ -91,6 +91,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Apple-style squircle pill buttons */
 .btn-pill {
+  min-height: 44px;
+  min-width: 44px;
   border-radius: 50px;
   padding: 10px 24px;
   font-family: var(--font-poppins);
@@ -111,36 +113,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border: 1px solid rgba(212, 175, 55, 0.3);
 }
 
-.btn-pill-navy:hover {
-  background-color: var(--color-navy-dark);
-  border-color: var(--color-gold);
-  box-shadow: 0 4px 18px rgba(10, 25, 47, 0.25), 0 0 12px rgba(212, 175, 55, 0.3);
-  transform: translateY(-1px);
-}
-
 .btn-pill-gold {
   background-color: var(--color-gold);
   color: var(--color-navy-dark);
   border: 1px solid #B89225;
 }
 
-.btn-pill-gold:hover {
-  background-color: #E2BF4A;
-  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
-  transform: translateY(-1px);
-}
-
 .btn-pill-outline {
   background-color: transparent;
   color: var(--color-navy);
   border: 1.5px solid var(--color-navy);
-}
-
-.btn-pill-outline:hover {
-  background-color: var(--color-navy);
-  color: #FFFFFF;
-  border-color: var(--color-navy);
-  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
 }
 
 /* Direction A: Heritage Swatch Card (Crisp White on Soft Warm Linen) */
@@ -151,9 +133,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card-swatch:hover {
-  border-color: var(--color-gold);
-  box-shadow: 0 8px 24px rgba(10, 25, 47, 0.08);
-  transform: translateY(-2px);
+/* Isolate pointer hover effects to devices with hover capability to prevent sticky taps on touch screens */
+@media (hover: hover) and (pointer: fine) {
+  .btn-pill-navy:hover {
+    background-color: var(--color-navy-dark);
+    border-color: var(--color-gold);
+    box-shadow: 0 4px 18px rgba(10, 25, 47, 0.25), 0 0 12px rgba(212, 175, 55, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-pill-gold:hover {
+    background-color: #E2BF4A;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-pill-outline:hover {
+    background-color: var(--color-navy);
+    color: #FFFFFF;
+    border-color: var(--color-navy);
+    box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
+  }
+
+  .card-swatch:hover {
+    border-color: var(--color-gold);
+    box-shadow: 0 8px 24px rgba(10, 25, 47, 0.08);
+    transform: translateY(-2px);
+  }
 }
 

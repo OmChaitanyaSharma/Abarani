@@ -76,8 +76,8 @@ export function buildWhatsAppLink(message: string): string {
 export const inquiryMessages = {
   schoolUniform: (schoolName: string, item?: string) =>
     item
-      ? `Hi Abarani, I would like to enquire about school uniforms for ${schoolName}, specifically "${item}".`
-      : `Hi Abarani, I would like to enquire about the school uniform set for ${schoolName}.`,
+      ? `Hi Abarani, I would like to enquire about uniforms and apparel for ${schoolName}, specifically "${item}".`
+      : `Hi Abarani, I would like to enquire about uniforms and institutional wear for ${schoolName}.`,
   bespokeTailoring: (schoolName?: string) =>
     schoolName
       ? `Hi Abarani, I would like to enquire about bespoke tailoring services for ${schoolName} uniform.`
@@ -103,6 +103,7 @@ export function generateLocalBusinessSchema() {
     description:
       "Founded in 1960, Abarani Cloth Shop is Alipurduar's primary school uniform manufacturer and institutional tailoring partner for 124+ schools and institutions across Dooars, West Bengal.",
     url: "https://abarani.in",
+    image: "https://abarani.in/logo.jpg",
     telephone: businessDetails.telephone,
     priceRange: businessDetails.priceRange,
     currenciesAccepted: businessDetails.currenciesAccepted,

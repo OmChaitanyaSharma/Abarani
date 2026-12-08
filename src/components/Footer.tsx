@@ -73,19 +73,19 @@ export default function Footer() {
             <h3 className="font-serif text-lg font-bold text-pearl border-b border-gold/30 pb-2">
               Tailoring & Services
             </h3>
-            <ul className="space-y-2.5 text-sm text-pearl/80 font-sans">
+            <ul className="space-y-1 text-sm text-pearl/80 font-sans">
               <li>
                 <Link
                   href="/schools"
-                  className="hover:text-gold transition-colors block py-0.5"
+                  className="hover:text-gold transition-colors min-h-[44px] flex items-center"
                 >
-                  124+ School Uniform Directories
+                  Partner Schools &amp; Institutions
                 </Link>
               </li>
               <li>
                 <Link
                   href="/accessories"
-                  className="hover:text-gold transition-colors block py-0.5"
+                  className="hover:text-gold transition-colors min-h-[44px] flex items-center"
                 >
                   Custom Monograms, Ties & Belts
                 </Link>
@@ -93,7 +93,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/daily-ethnic"
-                  className="hover:text-gold transition-colors block py-0.5"
+                  className="hover:text-gold transition-colors min-h-[44px] flex items-center"
                 >
                   Traditional Bengali Dhotis & Sarees
                 </Link>
@@ -103,7 +103,7 @@ export default function Footer() {
                   href={buildWhatsAppLink(inquiryMessages.bespokeTailoring())}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors block py-0.5"
+                  className="hover:text-gold transition-colors min-h-[44px] flex items-center"
                 >
                   Bespoke Made-to-Measure Tailoring
                 </a>
@@ -113,7 +113,7 @@ export default function Footer() {
                   href={buildWhatsAppLink("Hi Abarani, I would like to enquire about bulk uniform supply for an educational institution.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors block py-0.5"
+                  className="hover:text-gold transition-colors min-h-[44px] flex items-center"
                 >
                   Bulk Institutional Procurement
                 </a>
@@ -131,13 +131,12 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {CATCHMENTS.filter((c) => c !== "All").map((catchment) => (
-                <Link
+                <span
                   key={catchment}
-                  href={`/schools?catchment=${encodeURIComponent(catchment)}`}
-                  className="text-[11px] font-poppins px-2.5 py-1 rounded-full bg-pearl/10 border border-pearl/15 hover:border-gold hover:text-gold transition-colors"
+                  className="text-[11px] font-poppins px-2.5 py-1 rounded-full bg-pearl/10 border border-pearl/15 text-pearl/85"
                 >
                   {catchment}
-                </Link>
+                </span>
               ))}
             </div>
           </div>

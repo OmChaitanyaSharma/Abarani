@@ -15,6 +15,8 @@ export interface School {
   slug: string;
   catchment: string;
   aliases: string[];
+  initials: string[];
+  featured: boolean;
   board?: string;
   gender: "Co-ed" | "Boys" | "Girls";
   level: "Primary" | "Secondary" | "Higher Secondary" | "K-12";
@@ -122,22 +124,18 @@ interface RawSchoolData {
   name: string;
   catchment: string;
   aliases: string[];
+  featured?: boolean;
+  featuredOrder?: number;
   gender?: "Co-ed" | "Boys" | "Girls";
   level?: "Primary" | "Secondary" | "Higher Secondary" | "K-12";
 }
 
 const RAW_SCHOOLS: RawSchoolData[] = [
-  // 1. Alipurduar Town (11)
+  // 1. Alipurduar Town
   {
-    name: "Kendriya Vidyalaya APD Jn",
+    name: "Kendriya Vidyalaya (APD Jn)",
     catchment: "Alipurduar Town",
-    aliases: ["KV", "K.V.", "KV APD", "KVS", "Kendriya Vidyalaya", "Kendriya Vidayala", "Central School", "KV Alipurduar"],
-    level: "K-12",
-  },
-  {
-    name: "Delhi Public School",
-    catchment: "Alipurduar Town",
-    aliases: ["DPS", "D.P.S", "Delhi Public", "DPS Alipurduar", "Delhi Public School APD"],
+    aliases: ["KV", "K.V.", "KV APD", "KVS", "Kendriya Vidyalaya", "Kendriya Vidyalaya APD Jn", "Kendriya Vidayala", "Central School", "KV Alipurduar"],
     level: "K-12",
   },
   {
@@ -190,9 +188,15 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Higher Secondary",
   },
   {
-    name: "Shem Ford Little Star School",
+    name: "Shemford Little Star School (APD Junction)",
     catchment: "Alipurduar Town",
-    aliases: ["Shemford", "Shem Ford", "Little Star", "Shem Ford School"],
+    aliases: ["Shemford", "Shem Ford", "Shem Ford Little Star School", "Little Star", "Shem Ford School"],
+    level: "Primary",
+  },
+  {
+    name: "Shemford Little Star School (Checha Khata)",
+    catchment: "Alipurduar Town",
+    aliases: ["Shemford Checha Khata", "Shem Ford Little Star School Checha Khata", "Checha Khata"],
     level: "Primary",
   },
   {
@@ -210,9 +214,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Anandamarg Baneshwar",
+    name: "Anandamarg (Baneshwar)",
     catchment: "Baneshwar",
-    aliases: ["Ananda Marg Baneshwar", "AM Baneshwar", "Ananda Marga"],
+    aliases: ["Ananda Marg Baneshwar", "AM Baneshwar", "Ananda Marga", "Anandamarg Baneshwar"],
     level: "Primary",
   },
   {
@@ -230,7 +234,7 @@ const RAW_SCHOOLS: RawSchoolData[] = [
   {
     name: "Himayat Guru of Education",
     catchment: "Baneshwar",
-    aliases: ["HGE", "Himayat Guru", "Himayat School", "Guru of Education"],
+    aliases: ["HGE", "Himayat Guru", "Himayat School", "Guru of Education", "Himayat Guru of Education (Baneshwar)"],
     level: "Secondary",
   },
 
@@ -278,17 +282,19 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Stepping Stone Model School (Mahakal Dham)",
+    name: "Stepping Stone Model School",
     catchment: "Samuktala",
-    aliases: ["SSMS", "Stepping Stone", "Stepping Stone Model", "Mahakal Dham"],
+    aliases: ["SSMS", "Stepping Stone", "Stepping Stone Model", "Stepping Stone Model School (Mahakal Dham)", "Mahakal Dham"],
+    featured: true,
+    featuredOrder: 1,
     level: "Secondary",
   },
 
   // 4. Kamakhyaguri (6)
   {
-    name: "Anandamarg Kamakhyaguri",
+    name: "Anandamarg (Kamakhyaguri)",
     catchment: "Kamakhyaguri",
-    aliases: ["Ananda Marg Kamakhyaguri", "AM Kamakhyaguri"],
+    aliases: ["Ananda Marg Kamakhyaguri", "AM Kamakhyaguri", "Anandamarg Kamakhyaguri"],
     level: "Primary",
   },
   {
@@ -324,9 +330,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
 
   // 5. Sonapur (8)
   {
-    name: "Gurudayal Jay Sundari Sharada Sishutirtha",
+    name: "Gurudayal Jay Sundari Sharada Sishutirtha (Khoyer Bari, Sonapur)",
     catchment: "Sonapur",
-    aliases: ["GJSSSS", "Gurudayal Sishutirtha", "Jay Sundari", "Gurudayal School"],
+    aliases: ["GJSSSS", "Gurudayal Sishutirtha", "Jay Sundari", "Gurudayal School", "Khoyer Bari"],
     level: "Primary",
   },
   {
@@ -404,9 +410,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Holly Cross English School (Hashimara)",
+    name: "Holy Cross English School (Hashimara)",
     catchment: "Falakata",
-    aliases: ["Holy Cross", "Holly Cross", "Hashimara Holy Cross", "Holy Cross Hashimara", "HCES"],
+    aliases: ["Holy Cross", "Holly Cross", "Holly Cross English School", "Hashimara Holy Cross", "Holy Cross Hashimara", "HCES"],
     level: "Higher Secondary",
   },
   {
@@ -418,9 +424,11 @@ const RAW_SCHOOLS: RawSchoolData[] = [
 
   // 7. Tapsikhata (8)
   {
-    name: "Little Flowers",
+    name: "Little Flowers English School",
     catchment: "Tapsikhata",
-    aliases: ["Little Flowers School", "LFS", "Little Flowers Tapsikhata"],
+    aliases: ["Little Flowers", "Little Flowers School", "LFS", "Little Flowers Tapsikhata"],
+    featured: true,
+    featuredOrder: 2,
     level: "Primary",
   },
   {
@@ -436,21 +444,21 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Anandamarg Salsalabari",
+    name: "Anandamarg (Salsalabari)",
     catchment: "Tapsikhata",
-    aliases: ["Ananda Marg Salsalabari", "AM Salsalabari", "Salsalabari"],
+    aliases: ["Ananda Marg Salsalabari", "AM Salsalabari", "Salsalabari", "Anandamarg Salsalabari"],
     level: "Primary",
   },
   {
-    name: "Tapaban Sishuniketan",
+    name: "Tapaban Sishuniketan (Salsalabari)",
     catchment: "Tapsikhata",
-    aliases: ["Tapaban", "TSN", "Tapaban School"],
+    aliases: ["Tapaban", "TSN", "Tapaban School", "Tapaban Sishuniketan"],
     level: "Primary",
   },
   {
-    name: "Frances Academy",
+    name: "Frances Academy (Banchuka Mari)",
     catchment: "Tapsikhata",
-    aliases: ["Frances", "Francis Academy", "Frances School"],
+    aliases: ["Frances", "Francis Academy", "Frances School", "Banchuka Mari"],
     level: "Secondary",
   },
   {
@@ -474,15 +482,15 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "K-12",
   },
   {
-    name: "Kidzee",
+    name: "Kidzee (Sutli Patty)",
     catchment: "Additional Dooars",
-    aliases: ["Kidzee APD", "Kidzee School", "Kidzee Alipurduar"],
+    aliases: ["Kidzee", "Kidzee APD", "Kidzee School", "Kidzee Alipurduar", "Sutli Patty"],
     level: "Primary",
   },
   {
-    name: "Euro Kids",
+    name: "Euro Kids (Park Road)",
     catchment: "Additional Dooars",
-    aliases: ["EuroKids", "Euro Kids APD", "Euro Kids School"],
+    aliases: ["Euro Kids", "EuroKids", "Euro Kids APD", "Euro Kids School", "Park Road"],
     level: "Primary",
   },
   {
@@ -492,15 +500,27 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Alokdoot & Alokdoot Sishu Vidyalaya (Jam Tala / Chaporer Par)",
+    name: "Alokdoot (Chaporer Par)",
     catchment: "Additional Dooars",
-    aliases: ["Alokdoot", "Alokdoot Sishu Vidyalaya", "Jam Tala", "Chaporer Par"],
+    aliases: ["Alokdoot", "Chaporer Par"],
+    level: "Primary",
+  },
+  {
+    name: "Alokdoot Sishu Vidyalaya (Jam Tala)",
+    catchment: "Additional Dooars",
+    aliases: ["Alokdoot", "Alokdoot Sishu Vidyalaya", "Jam Tala"],
     level: "Primary",
   },
   {
     name: "Anandamarg (Jora Dukan)",
     catchment: "Additional Dooars",
     aliases: ["Ananda Marg Jora Dukan", "AM Jora Dukan"],
+    level: "Primary",
+  },
+  {
+    name: "Anandamarg (New Sobhaganj)",
+    catchment: "Additional Dooars",
+    aliases: ["Ananda Marg New Sobhaganj", "AM New Sobhaganj", "New Sobhaganj"],
     level: "Primary",
   },
   {
@@ -522,15 +542,21 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Higher Secondary",
   },
   {
-    name: "Binapani Sishuniketan",
+    name: "Binapani Sishuniketan (Newtown)",
     catchment: "Additional Dooars",
-    aliases: ["Binapani", "BPSN", "Binapani School"],
+    aliases: ["Binapani", "Binapani Sishuniketan", "BPSN", "Binapani School", "Newtown"],
     level: "Primary",
   },
   {
-    name: "Children Paradise",
+    name: "Chhat Singmari Sharada Sishutirtha (Patlakhawa)",
     catchment: "Additional Dooars",
-    aliases: ["Children Paradise School", "CPS"],
+    aliases: ["Chhat Singmari", "Patlakhawa", "Sharada Sishutirtha Patlakhawa", "CSS"],
+    level: "Primary",
+  },
+  {
+    name: "Children Paradise (Court More)",
+    catchment: "Additional Dooars",
+    aliases: ["Children Paradise", "Children Paradise School", "CPS", "Court More"],
     level: "Primary",
   },
   {
@@ -558,45 +584,45 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Holly Orchid Public School",
+    name: "Holly Orchid Public School (Babupara)",
     catchment: "Additional Dooars",
-    aliases: ["Holy Orchid", "Holly Orchid", "HOPS"],
+    aliases: ["Holy Orchid", "Holly Orchid", "Holly Orchid Public School", "HOPS", "Babupara"],
     level: "Secondary",
   },
   {
-    name: "Janadip Sishuniketan",
+    name: "Janadip Sishuniketan (Bokali Math)",
     catchment: "Additional Dooars",
-    aliases: ["Janadip", "JSN", "Janadip School"],
+    aliases: ["Janadip", "Janadip Sishuniketan", "JSN", "Janadip School", "Bokali Math"],
     level: "Primary",
   },
   {
-    name: "K.M Academy",
+    name: "K.M Academy (New Sobhaganj)",
     catchment: "Additional Dooars",
-    aliases: ["KM Academy", "KMA"],
+    aliases: ["KM Academy", "K.M Academy", "KMA", "New Sobhaganj"],
     level: "Secondary",
   },
   {
-    name: "Kiddy Cloud Nursery School",
+    name: "Kiddy Cloud Nursery School (Chaporer Par)",
     catchment: "Additional Dooars",
-    aliases: ["Kiddy Cloud", "KCNS"],
+    aliases: ["Kiddy Cloud", "Kiddy Cloud Nursery School", "KCNS", "Chaporer Par"],
     level: "Primary",
   },
   {
-    name: "Kolkakuli Adarsha Vidyalaya",
+    name: "Kolkakuli Adarsha Vidyalaya (Newtown)",
     catchment: "Additional Dooars",
-    aliases: ["Kolkakuli", "KAV"],
+    aliases: ["Kolkakuli", "Kolkakuli Adarsha Vidyalaya", "KAV", "Newtown"],
     level: "Primary",
   },
   {
     name: "Little Angel School (Hamiltonganj)",
     catchment: "Additional Dooars",
-    aliases: ["Little Angel", "Hamiltonganj", "LAS"],
+    aliases: ["Little Angel", "Hamiltonganj", "Hamiltol Gunj", "LAS"],
     level: "Primary",
   },
   {
-    name: "Little Genius",
+    name: "Little Genius (Near Dominos)",
     catchment: "Additional Dooars",
-    aliases: ["Little Genius School", "LGS"],
+    aliases: ["Little Genius", "Little Genius School", "LGS"],
     level: "Primary",
   },
   {
@@ -606,9 +632,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Maa Sarada Sishu Tirtha",
+    name: "Maa Sarada Sishu Tirtha (Lichu Tala Jn)",
     catchment: "Additional Dooars",
-    aliases: ["Maa Sarada", "MSST", "Sarada Sishutirtha"],
+    aliases: ["Maa Sarada", "Maa Sarada Sishu Tirtha", "MSST", "Sarada Sishutirtha", "Lichu Tala"],
     level: "Primary",
   },
   {
@@ -618,9 +644,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Morning Star English School (Rydak T.E)",
+    name: "Morning Star English School (Roydak T.E)",
     catchment: "Additional Dooars",
-    aliases: ["Morning Star", "Rydak", "MSES"],
+    aliases: ["Morning Star", "Roydak", "Rydak", "MSES"],
     level: "Secondary",
   },
   {
@@ -642,21 +668,21 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Nabadaya Sishuniketan",
+    name: "Nabadaya Sishuniketan (Babupara)",
     catchment: "Additional Dooars",
-    aliases: ["Nabadaya Sishu Niketan", "NSN"],
+    aliases: ["Nabadaya Sishuniketan", "Nabadaya Sishu Niketan", "NSN", "Babupara"],
     level: "Primary",
   },
   {
-    name: "Oasis School",
+    name: "Oasis School (Chaporerpar)",
     catchment: "Additional Dooars",
-    aliases: ["Oasis", "Oasis Public School"],
+    aliases: ["Oasis", "Oasis School", "Oasis Public School", "Chaporer Par"],
     level: "Secondary",
   },
   {
-    name: "Orchas Model Public School",
+    name: "Orchas Model Public School (Char Mile)",
     catchment: "Additional Dooars",
-    aliases: ["Orchas Model", "OMPS"],
+    aliases: ["Orchas Model", "Orchas Model Public School", "OMPS", "Char Mile"],
     level: "Secondary",
   },
   {
@@ -684,15 +710,15 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Rabindranath Sharada Sishu Tirtha",
+    name: "Rabindranath Sharada Sishu Tirtha (Ghargharia)",
     catchment: "Additional Dooars",
-    aliases: ["Rabindranath Sharada", "RSST"],
+    aliases: ["Rabindranath Sharada", "Rabindranath Sharada Sishu Tirtha", "Ghargharia", "RSST"],
     level: "Primary",
   },
   {
-    name: "Rainbow Kindergarden",
+    name: "Rainbow Kindergarten (Bokali Math)",
     catchment: "Additional Dooars",
-    aliases: ["Rainbow Kindergarten", "RK"],
+    aliases: ["Rainbow Kindergarten", "Rainbow Kindergarden", "Bokali Math", "RK"],
     level: "Primary",
   },
   {
@@ -702,9 +728,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Ramkrishna Sishu Shikkha Mandir",
+    name: "Ramkrishna Sishu Shikkha Mandir (Marich Bari)",
     catchment: "Additional Dooars",
-    aliases: ["RK", "Ramkrishna", "RKM", "Ramkrishna Sishu", "RSSM"],
+    aliases: ["RK", "Ramkrishna", "RKM", "Ramkrishna Sishu", "Ramkrishna Sishu Shikkha Mandir", "Marich Bari", "RSSM"],
     level: "Primary",
   },
   {
@@ -732,33 +758,51 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "S.T Lawrence Advance School (Tukumari)",
+    name: "St. Lawrence Advance School (Tukumari)",
     catchment: "Additional Dooars",
-    aliases: ["ST Lawrence", "St Lawrence", "Tukumari", "SLAS"],
+    aliases: ["S.T Lawrence Advance School", "ST Lawrence", "St Lawrence", "Tukumari", "SLAS"],
     level: "Secondary",
   },
   {
-    name: "S.T Mother Teresa English School (Khoar Danga)",
+    name: "St. Mother Teresa English School (Khoar Danga)",
     catchment: "Additional Dooars",
-    aliases: ["Mother Teresa", "St Mother Teresa", "Khoar Danga", "MTES"],
+    aliases: ["S.T Mother Teresa English School", "Mother Teresa", "St Mother Teresa", "Khoar Danga", "MTES"],
     level: "Secondary",
   },
   {
-    name: "S.T. Xaviers (Panialguri)",
+    name: "St. Xavier's (Panialguri)",
     catchment: "Additional Dooars",
-    aliases: ["St Xaviers", "ST Xaviers", "St. Xavier", "Panialguri", "SX"],
+    aliases: ["S.T. Xaviers", "St Xaviers", "ST Xaviers", "St. Xavier", "Panialguri", "SX"],
     level: "Secondary",
   },
   {
-    name: "Sarada Sishutirtha (Ananda Nagar & Bhangapul)",
+    name: "Sarada Sishutirtha (Ananda Nagar)",
     catchment: "Additional Dooars",
-    aliases: ["Sarada Sishutirtha Ananda Nagar", "Bhangapul", "SST"],
+    aliases: ["Sarada Sishutirtha Ananda Nagar", "Ananda Nagar", "SST"],
     level: "Primary",
   },
   {
-    name: "Sharada Sishutirtha (Mathura Road & Porerpar)",
+    name: "Sarada Sishutirtha (Bhangapul)",
     catchment: "Additional Dooars",
-    aliases: ["Sharada Sishutirtha Mathura", "Porerpar", "SST"],
+    aliases: ["Sarada Sishutirtha Bhangapul", "Bhangapul", "SST"],
+    level: "Primary",
+  },
+  {
+    name: "Sharada Sishutirtha (Mathura Road)",
+    catchment: "Additional Dooars",
+    aliases: ["Sharada Sishutirtha Mathura", "Mathura Road", "SST"],
+    level: "Primary",
+  },
+  {
+    name: "Sharda Sishu Tirtha (Officer Colony Jn)",
+    catchment: "Additional Dooars",
+    aliases: ["Sharada Sishutirtha Officer Colony", "Officer Colony Jn", "SST"],
+    level: "Primary",
+  },
+  {
+    name: "Sharda Sishu Tirtha (Porerpar)",
+    catchment: "Additional Dooars",
+    aliases: ["Sharada Sishutirtha Porerpar", "Porerpar", "SST"],
     level: "Primary",
   },
   {
@@ -768,9 +812,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Sishumahal",
+    name: "Sishumahal (Surya Nagar)",
     catchment: "Additional Dooars",
-    aliases: ["Sishu Mahal", "SM"],
+    aliases: ["Sishumahal", "Sishu Mahal", "Surya Nagar", "SM"],
     level: "Primary",
   },
   {
@@ -780,9 +824,15 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Sister Nivedita & Sister Nivedita Sishuniketan (Joso Danga)",
+    name: "Sister Nivedita (Joso Danga)",
     catchment: "Additional Dooars",
-    aliases: ["Sister Nivedita Joso Danga", "Nivedita Sishuniketan"],
+    aliases: ["Sister Nivedita Joso Danga", "Joso Danga"],
+    level: "Primary",
+  },
+  {
+    name: "Sister Nivedita Sishuniketan (Joso Danga)",
+    catchment: "Additional Dooars",
+    aliases: ["Sister Nivedita Sishuniketan", "Nivedita Sishuniketan", "Joso Danga"],
     level: "Primary",
   },
   {
@@ -804,9 +854,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Star Kid Learner Academy",
+    name: "Star Kid Learner Academy (Bokali Math Bus Stand)",
     catchment: "Additional Dooars",
-    aliases: ["Star Kid", "Star Kid Learner", "SKLA"],
+    aliases: ["Star Kid", "Star Kid Learner", "Star Kid Learner Academy", "Bokali Math", "SKLA"],
     level: "Primary",
   },
   {
@@ -834,9 +884,9 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Secondary",
   },
   {
-    name: "Vivekananda Sishutirtha",
+    name: "Vivekananda Sishu Tirtha (Surya Nagar)",
     catchment: "Additional Dooars",
-    aliases: ["Vivekananda Sishutirtha APD", "VST", "VKV Sishutirtha"],
+    aliases: ["Vivekananda Sishutirtha", "Vivekananda Sishutirtha APD", "Surya Nagar", "VST", "VKV Sishutirtha"],
     level: "Primary",
   },
   {
@@ -846,14 +896,107 @@ const RAW_SCHOOLS: RawSchoolData[] = [
     level: "Primary",
   },
   {
-    name: "Vivekananda Vidyapeeth (Rampur & Saheb Pota)",
+    name: "Vivekananda Vidyapeeth (Rampur)",
     catchment: "Additional Dooars",
-    aliases: ["Vivekananda Vidyapeeth", "Rampur", "Saheb Pota", "VVR"],
+    aliases: ["Vivekananda Vidyapeeth", "Rampur", "VVR"],
     level: "Secondary",
+  },
+  {
+    name: "Vivekananda Vidyapeeth (Saheb Pota)",
+    catchment: "Additional Dooars",
+    aliases: ["Vivekananda Vidyapeeth", "Saheb Pota", "VVP"],
+    level: "Secondary",
+  },
+
+  // 9. Standard Institutional Partners (Colleges, Healthcare & Hospitality)
+  {
+    name: "Mahila College",
+    catchment: "Alipurduar Town",
+    aliases: ["Alipurduar Mahila College", "Mahila Mahavidyalaya", "Mahila", "Women's College"],
+    featured: true,
+    featuredOrder: 3,
+    gender: "Girls",
+    level: "Higher Secondary",
+  },
+  {
+    name: "Polytechnic College",
+    catchment: "Alipurduar Town",
+    aliases: ["Alipurduar Polytechnic", "Government Polytechnic", "Polytechnic"],
+    featured: true,
+    featuredOrder: 4,
+    level: "Higher Secondary",
+  },
+  {
+    name: "JD Health Care",
+    catchment: "Alipurduar Town",
+    aliases: ["JDHC", "JD Healthcare", "Jd health care", "JD Hospital", "Health Care"],
+    featured: true,
+    featuredOrder: 5,
+    level: "K-12",
+  },
+  {
+    name: "New Shree Krishna",
+    catchment: "Alipurduar Town",
+    aliases: ["Shree Krishna", "New Sri Krishna", "NSK"],
+    featured: true,
+    featuredOrder: 6,
+    level: "K-12",
+  },
+  {
+    name: "Hotel Banga Bhumi",
+    catchment: "Alipurduar Town",
+    aliases: ["Banga Bhumi", "Bangabhumi Hotel", "Hotel Bangabhumi"],
+    featured: true,
+    featuredOrder: 7,
+    level: "K-12",
+  },
+  {
+    name: "Hotel Ratneshwar",
+    catchment: "Alipurduar Town",
+    aliases: ["Ratneshwar", "Ratneshwar Hotel"],
+    featured: true,
+    featuredOrder: 8,
+    level: "K-12",
   },
 ];
 
-// Transform raw list into fully structured School records with unique IDs and slugs
+const STOP_WORDS = new Set(["of", "and", "&", "for", "the", "in"]);
+
+function buildInitialsFromText(text: string, stripStopWords: boolean, preserveUpperAcronyms: boolean): string {
+  const rawTokens = text
+    .replace(/['’]/g, "")
+    .split(/[^A-Za-z0-9]+/)
+    .filter(Boolean)
+    .filter((t) => !(stripStopWords && STOP_WORDS.has(t.toLowerCase())));
+
+  return rawTokens
+    .map((t) => {
+      if (preserveUpperAcronyms && /^[A-Z]{2,5}$/.test(t)) {
+        return t.toLowerCase();
+      }
+      return t[0].toLowerCase();
+    })
+    .join("");
+}
+
+/**
+ * Generates initials variations from an institution name (before/with locality,
+ * with/without stop words, and preserving uppercase acronyms like JD or APD).
+ */
+export function getSchoolInitials(name: string): string[] {
+  const mainTitle = name.split("(")[0].trim();
+  const variants = new Set<string>([
+    buildInitialsFromText(mainTitle, false, false),
+    buildInitialsFromText(mainTitle, true, false),
+    buildInitialsFromText(mainTitle, true, true),
+    buildInitialsFromText(name, false, false),
+    buildInitialsFromText(name, true, false),
+    buildInitialsFromText(name, true, true),
+  ]);
+  return Array.from(variants).filter(Boolean);
+}
+
+// Transform raw list into fully structured School records with unique IDs, slugs, and precomputed initials
 export const ALL_SCHOOLS: School[] = RAW_SCHOOLS.map((raw, idx) => {
   const slug = slugify(raw.name);
   return {
@@ -862,11 +1005,26 @@ export const ALL_SCHOOLS: School[] = RAW_SCHOOLS.map((raw, idx) => {
     slug,
     catchment: raw.catchment,
     aliases: raw.aliases,
+    initials: getSchoolInitials(raw.name),
+    featured: Boolean(raw.featured),
     gender: raw.gender || "Co-ed",
     level: raw.level || "Secondary",
     uniforms: defaultUniformItems(raw.name),
   };
 });
+
+const FEATURED_ORDER_MAP = new Map<string, number>(
+  RAW_SCHOOLS.filter((r) => r.featured).map((r) => [r.name, r.featuredOrder ?? 99])
+);
+
+/**
+ * Helper to fetch the standard featured institutions shown by default
+ */
+export function getFeaturedSchools(): School[] {
+  return ALL_SCHOOLS.filter((school) => school.featured).sort(
+    (a, b) => (FEATURED_ORDER_MAP.get(a.name) ?? 99) - (FEATURED_ORDER_MAP.get(b.name) ?? 99)
+  );
+}
 
 /**
  * Helper to fetch all schools
@@ -891,49 +1049,58 @@ export function getSchoolsByCatchment(catchment: CatchmentType): School[] {
 }
 
 /**
- * High-precision acronym, alias, and fuzzy-tolerant search function.
- * Matches input against:
- * 1. Normalized alias acronyms (e.g., "KV", "K.V.", "DPS", "JNV")
- * 2. School full title substring
- * 3. Catchment / locality substring
- * 4. Tokenized phonetic variants
+ * High-precision acronym, initials, alias, and fuzzy-tolerant search function.
+ * Returns only the standard featured institutions when query is empty;
+ * searches across the full institutional record once a search query is entered.
  */
 export function searchSchools(query: string, catchment?: CatchmentType): School[] {
   const cleanQuery = query.trim();
   const normalizedQuery = normalizeSearchToken(query);
+
+  if (!cleanQuery) {
+    return getFeaturedSchools();
+  }
 
   let pool = ALL_SCHOOLS;
   if (catchment && catchment !== "All") {
     pool = pool.filter((s) => s.catchment === catchment);
   }
 
-  if (!cleanQuery) return pool;
-
   return pool.filter((school) => {
-    // 1. Direct school name match
-    if (school.name.toLowerCase().includes(cleanQuery.toLowerCase())) {
+    const lowerQuery = cleanQuery.toLowerCase();
+
+    // 1. Direct school name substring match (preserving spaces)
+    if (school.name.toLowerCase().includes(lowerQuery)) {
       return true;
     }
 
-    // 2. Normalized school name match (e.g. without punctuation)
+    // 2. Normalized punctuation-stripped name match for multi-word queries (length >= 4)
     const normName = normalizeSearchToken(school.name);
-    if (normName.includes(normalizedQuery)) {
+    if (normalizedQuery.length >= 4 && normName.includes(normalizedQuery)) {
       return true;
     }
 
-    // 3. Catchment match
-    if (school.catchment.toLowerCase().includes(cleanQuery.toLowerCase())) {
+    // 3. Catchment match (for queries >= 3 chars so 2-letter initials don't collide)
+    if (cleanQuery.length >= 3 && school.catchment.toLowerCase().includes(lowerQuery)) {
       return true;
     }
 
-    // 4. Aliases / Acronym match (e.g. KV matches Kendriya Vidyalaya, DPS matches Delhi Public School)
+    // 4. Precomputed initials match (e.g. "ADMS", "SSMS", "LFES", "HBB", "JDHC", "CSC", "KV", "HR")
+    if (normalizedQuery.length > 0) {
+      const matchesInitials = school.initials.some((init) => init.startsWith(normalizedQuery));
+      if (matchesInitials) {
+        return true;
+      }
+    }
+
+    // 5. Aliases / Acronym match
     const matchesAlias = school.aliases.some((alias) => {
       const normAlias = normalizeSearchToken(alias);
       return (
         normAlias === normalizedQuery ||
         normAlias.startsWith(normalizedQuery) ||
-        normAlias.includes(normalizedQuery) ||
-        alias.toLowerCase().includes(cleanQuery.toLowerCase())
+        (normalizedQuery.length >= 4 && normAlias.includes(normalizedQuery)) ||
+        alias.toLowerCase().includes(lowerQuery)
       );
     });
 

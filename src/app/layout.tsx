@@ -34,9 +34,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://abarani.in"),
-  title: "Abarani Cloth Shop (আবরনী) — School Uniforms & Institutional Tailoring | Alipurduar (Estd. 1960)",
+  title: "Abarani Cloth Shop — School Uniforms & Tailoring, Alipurduar",
   description:
-    "Alipurduar's primary school uniform supplier & institutional tailoring partner for 124+ schools. Founded in 1960 at Marwari Patty, Rishi Road. Official uniforms, accessories, and traditional Bengali wear.",
+    "Alipurduar's primary school uniform supplier & institutional tailoring partner since 1960 at Marwari Patty, Rishi Road. Official uniforms, accessories, and Bengali ethnic wear.",
   keywords: [
     "Abarani Cloth Shop",
     "Abarani Alipurduar",
@@ -44,10 +44,14 @@ export const metadata: Metadata = {
     "institutional tailoring West Bengal",
     "Marwari Patty cloth store",
     "Rishi Road uniform shop",
-    "Kendriya Vidyalaya APD uniform",
+    "Kendriya Vidyalaya Alipurduar uniform",
     "Dooars school dress supplier",
     "Bengali dhotis Alipurduar",
   ],
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
   authors: [{ name: "Abarani Cloth Shop" }],
   creator: "Abarani Cloth Shop",
   publisher: "Abarani Cloth Shop",
@@ -59,19 +63,26 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Abarani Cloth Shop (আবরনী) — School Uniforms & Tailoring | Alipurduar",
     description:
-      "Alipurduar's premier school uniform supplier for 124+ institutions since 1960. Always in stock guarantee and bespoke tailoring at Marwari Patty.",
+      "Alipurduar's premier school uniform supplier since 1960. Standard partner uniform collections and bespoke tailoring at Marwari Patty, Rishi Road.",
     url: "https://abarani.in",
     siteName: "Abarani Cloth Shop",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/logo.jpg",
+        url: "https://abarani.in/logo.jpg",
         width: 1024,
         height: 559,
         alt: "Abarani Cloth Shop Official Brand Logo",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Abarani Cloth Shop — School Uniforms & Tailoring | Alipurduar",
+    description:
+      "Alipurduar's trusted uniform & institutional tailoring partner since 1960 at Marwari Patty, Rishi Road.",
+    images: ["https://abarani.in/logo.jpg"],
   },
   alternates: {
     canonical: "https://abarani.in",
@@ -94,7 +105,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessJsonLd),
+            __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
           }}
         />
       </head>

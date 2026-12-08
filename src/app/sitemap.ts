@@ -1,18 +1,9 @@
 import { MetadataRoute } from "next";
-import { getAllSchools } from "@/config/schools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://abarani.in";
-  const schools = getAllSchools();
 
-  const schoolUrls: MetadataRoute.Sitemap = schools.map((school) => ({
-    url: `${baseUrl}/schools/${school.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  const staticUrls: MetadataRoute.Sitemap = [
+  return [
     {
       url: baseUrl,
       lastModified: new Date(),
@@ -44,6 +35,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
   ];
-
-  return [...staticUrls, ...schoolUrls];
 }
